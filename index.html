@@ -1,19 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>首頁 | 英文單字網站</title>
-    <link rel="icon" type="image/x-icon" href="assets/images/title_icon.png">
+    <title>首頁 | 英文單字記憶網</title>
+    <link rel="stylesheet" href="/style/homePage.css">
     <link rel="stylesheet" href="/style/style.css">
+    
 </head>
-<body>
-    <nav>
-        <h1>英文單字網站</h1>
-    </nav>
+
+<body class="day_mode">
+    <header class="topbar">
+        <nav class="container">
+
+            <a class="brand" href="index.html"><span class="mark">W</span>Wordly</a>
+
+            <div class="links">
+                <a href="index.html">首頁</a>
+                <a href="/html/vocabularyDeck.html">單字卡組</a>
+                <a href="#study">記憶卡學習</a>
+                <a href="#dashboard">遊戲區</a>
+                <a href="#leaderboard">個人儀表板</a>
+            </div>
+
+            <a class="profile" href="#settings">
+                
+                <span class="name">王小明</span><span class="avatar">王</span>
+                
+            </a>
+        </nav>
+    </header>
 
     <main>
-        <a id="HomePageTestButton" href="">test</a>
+        <div class="maintop">
+            <h1>英文單字記憶網</h1>
+
+            <div class="randonWordBlock">
+                <p class="randonWord">
+                    information
+                </p>
+
+                <p class="randonWordKK">
+                    [͵ɪnfɚˋmeʃən]
+                </p>
+
+                <p class="randonWordCN">
+                    情報;資料;消息
+                </p>
+            </div>
+        </div>
+
+        <div class="selectPage">
+            <a href="/html/vocabularyDeck.html">我的單字卡組</a>
+
+            <a href="">記憶卡學習</a>
+
+            <a href="">單字小遊戲</a>
+
+            <a href="">學習分析</a>
+        </div>
     </main>
+
+    <footer>
+        <p><small>AI程式設計 期末專題 | 第-組 ‧ 共同打造而成</small></p>
+    </footer>
 </body>
+
+<head>
+    <script type="module" src="/javascript/main.js"></script>
+</head>
 </html>

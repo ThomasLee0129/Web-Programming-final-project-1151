@@ -30,7 +30,7 @@
 
 ## 開發者指南
 - 請先閱讀[Git指令](/gitCommand.md) 及 [Git分支與推送規則](/gitUploadRule.md)
-- 若有使用AI代寫段落，請在該段程式中註記，例如：//AI代寫，<功能描述>，共計n行。
+- 若有使用AI代寫段落，請在[AIHelp.md](/AIHelp.md)
 - 若有特殊功能，且為網路教學資源，將學習資源的網站放在[/學習資源.md](/學習資源.md)。
 - 若要檢視網站，請使用 Go live 套件開啟，否則 CSS、JS 有可能讀不到。
 - 有任何技術問題、除錯等，需額外建立一個issus_<學號>.md，記錄你的除錯過程(包含網站、AI問答提示詞與回答)，例如：問題是甚麼、怎麼解決的、解決結果。
@@ -41,3 +41,9 @@
 - Anki ： [https://apps.ankiweb.net/](https://apps.ankiweb.net/)
 - toeic-cards ： [https://github.com/kevin930326/toeic-cards](https://github.com/kevin930326/toeic-cards)
 - quizlet ： [https://quizlet.com/latest](https://quizlet.com/latest)
+
+
+## 使用技術與資料
+- 多益單字庫：https://huggingface.co/datasets/kknono668/toeic-vocab-tw
+
+- SQLite

@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wordly &#x55AE;&#x5B57;&#x5B78;&#x7FD2;&#x5E73;&#x53F0;&#x9996;&#x9801;">
+    <title>Wordly | &#x55AE;&#x5B57;&#x5B78;&#x7FD2;&#x5E73;&#x53F0;</title>
+    <style>
+        :root {
+            --navy: #172554;
+            --blue: #2563eb;
+            --sky: #dbeafe;
+            --ink: #1e293b;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --bg: #f8fafc;
+            --green: #10b981;
+            --shadow: 0 12px 30px rgba(30, 64, 175, .08)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--bg);
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.6
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto
+        }
+
+        .topbar {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--navy)
+        }
+
+        .mark {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            color: #fff;
+            background: var(--blue)
+        }
+
+        .links {
+            display: flex;
+            gap: 26px;
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        .links a:first-child,
+        .links a:hover {
+            color: var(--blue);
+            font-weight: 700
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: .9rem;
+            font-weight: 700
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #fef3c7;
+            color: #92400e
+        }
+
+        .hero {
+            padding: 52px 0 36px;
+            background: linear-gradient(115deg, #eff6ff, #f8fafc 68%)
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 48px;
+            align-items: center
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: var(--blue);
+            font-size: .88rem;
+            font-weight: 800;
+            letter-spacing: .08em
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0
+        }
+
+        h1 {
+            max-width: 620px;
+            margin-bottom: 16px;
+            color: var(--navy);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.2
+        }
+
+        .hero-copy {
+            max-width: 560px;
+            color: var(--muted);
+            font-size: 1.08rem
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            min-height: 46px;
+            padding: 0 20px;
+            border-radius: 12px;
+            font-weight: 800
+        }
+
+        .primary {
+            color: #fff;
+            background: var(--blue)
+        }
+
+        .secondary {
+            color: var(--blue);
+            background: #fff;
+            border: 1px solid #bfdbfe
+        }
+
+        .hero-card,
+        .panel,
+        .quick {
+            border: 1px solid var(--line);
+            background: #fff;
+            box-shadow: var(--shadow)
+        }
+
+        .hero-card {
+            padding: 26px;
+            border-color: #bfdbfe;
+            border-radius: 24px
+        }
+
+        .card-head,
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .streak {
+            color: #b45309;
+            font-size: 2.4rem;
+            font-weight: 900
+        }
+
+        .track {
+            height: 10px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #e2e8f0
+        }
+
+        .value {
+            width: 72%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), #60a5fa)
+        }
+
+        .meta {
+            margin-top: 10px;
+            font-size: .85rem
+        }
+
+        main {
+            padding: 40px 0 70px
+        }
+
+        .heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            margin-bottom: 18px
+        }
+
+        .heading h2 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 1.5rem
+        }
+
+        .heading a {
+            color: var(--blue);
+            font-size: .9rem;
+            font-weight: 700
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 42px
+        }
+
+        .quick {
+            padding: 22px;
+            border-radius: 16px;
+            transition: transform .2s
+        }
+
+        .quick:hover {
+            transform: translateY(-4px)
+        }
+
+        .icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            margin-bottom: 14px;
+            border-radius: 13px;
+            background: var(--sky);
+            font-size: 1.3rem
+        }
+
+        .quick h3 {
+            margin-bottom: 5px;
+            font-size: 1rem
+        }
+
+        .quick p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .88rem
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 20px
+        }
+
+        .panel {
+            padding: 24px;
+            border-radius: 18px
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #f1f5f9
+        }
+
+        .row:last-child {
+            border: 0;
+            padding-bottom: 0
+        }
+
+        .badge {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #ecfdf5;
+            color: #047857;
+            font-weight: 900
+        }
+
+        .info {
+            flex: 1
+        }
+
+        .info strong {
+            display: block
+        }
+
+        .info span {
+            color: var(--muted);
+            font-size: .84rem
+        }
+
+        .status {
+            color: var(--green);
+            font-size: .82rem;
+            font-weight: 800
+        }
+
+        .ranking {
+            margin: 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .ranking li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9
+        }
+
+        .ranking li:last-child {
+            border: 0
+        }
+
+        .number {
+            width: 22px;
+            color: var(--muted);
+            font-weight: 800;
+            text-align: center
+        }
+
+        .rank-avatar {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: #4338ca;
+            font-size: .82rem;
+            font-weight: 800
+        }
+
+        .name {
+            flex: 1;
+            font-size: .9rem;
+            font-weight: 700
+        }
+
+        .score {
+            color: var(--blue);
+            font-size: .88rem;
+            font-weight: 800
+        }
+
+        footer {
+            padding: 24px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .85rem;
+            text-align: center
+        }
+
+        @media(max-width:800px) {
+            .links {
+                display: none
+            }
+
+            .hero-grid,
+            .dashboard {
+                grid-template-columns: 1fr
+            }
+
+            .quick-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:480px) {
+            .container {
+                width: calc(100% - 28px)
+            }
+
+            .profile span:first-child {
+                display: none
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr
+            }
+
+            .panel {
+                padding: 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <nav class="container nav" aria-label="&#x4E3B;&#x8981;&#x5C0E;&#x89BD;"><a class="brand"
+                href="index.html"><span class="mark">W</span>Wordly</a>
+            <div class="links"><a href="index.html">&#x9996;&#x9801;</a><a
+                    href="#decks">&#x55AE;&#x5B57;&#x5361;&#x7D44;</a><a
+                    href="#study">&#x5B78;&#x7FD2;&#x4E2D;&#x5FC3;</a><a
+                    href="#dashboard">&#x500B;&#x4EBA;&#x5100;&#x8868;&#x677F;</a><a
+                    href="#leaderboard">&#x6392;&#x884C;&#x699C;</a></div><a class="profile" href="#settings"
+                aria-label="&#x524D;&#x5F80;&#x5E33;&#x865F;&#x8A2D;&#x5B9A;"><span>&#x738B;&#x5C0F;&#x660E;</span><span
+                    class="avatar">&#x738B;</span></a>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <p class="eyebrow">WELCOME BACK, STUDENT</p>
+                <h1>&#x6BCF;&#x5929;&#x4E00;&#x9EDE;&#x9032;&#x6B65;&#xFF0C;&#x8B93;&#x55AE;&#x5B57;&#x8B8A;&#x6210;&#x4F60;&#x7684;&#x8D85;&#x80FD;&#x529B;&#x3002;
+                </h1>
+                <p class="hero-copy">
+                    &#x638C;&#x63E1;&#x4F60;&#x7684;&#x5B78;&#x7FD2;&#x7BC0;&#x594F;&#xFF0C;&#x900F;&#x904E;&#x8A18;&#x61B6;&#x5361;&#x3001;&#x4F8B;&#x53E5;&#x7DF4;&#x7FD2;&#x8207;&#x904A;&#x6232;&#x5316;&#x6311;&#x6230;&#xFF0C;&#x8F15;&#x9B06;&#x7D2F;&#x7A4D;&#x82F1;&#x6587;&#x55AE;&#x5B57;&#x91CF;&#x3002;
+                </p>
+                <div class="actions"><a class="button primary"
+                        href="#study">&#x958B;&#x59CB;&#x4ECA;&#x65E5;&#x5B78;&#x7FD2; &#x2192;</a><a
+                        class="button secondary" href="#decks">&#x7BA1;&#x7406;&#x6211;&#x7684;&#x724C;&#x7D44;</a>
+                </div>
+            </div>
+            <div class="hero-card" id="dashboard">
+                <div class="card-head"><span>&#x672C;&#x9031;&#x5B78;&#x7FD2;&#x9032;&#x5EA6;</span><span>&#x7B2C; 12
+                        &#x9031;</span></div>
+                <div class="streak">&#x1F525; 7 &#x5929;&#x9023;&#x7E8C;&#x5B78;&#x7FD2;</div>
+                <p>&#x8DDD;&#x96E2;&#x672C;&#x9031;&#x76EE;&#x6A19;&#x9084;&#x6709; 3
+                    &#x5929;&#xFF0C;&#x7E7C;&#x7E8C;&#x4FDD;&#x6301;&#xFF01;</p>
+                <div class="track" aria-label="&#x672C;&#x9031;&#x9032;&#x5EA6; 72%">
+                    <div class="value"></div>
+                </div>
+                <div class="meta"><span>&#x5DF2;&#x5B8C;&#x6210; 18 / 25
+                        &#x500B;&#x4EFB;&#x52D9;</span><strong>72%</strong></div>
+            </div>
+        </div>
+    </section>
+    <main class="container">
+        <section id="decks">
+            <div class="heading">
+                <h2>&#x5FEB;&#x901F;&#x9032;&#x5165;</h2><a
+                    href="#settings">&#x6AA2;&#x8996;&#x5168;&#x90E8;&#x529F;&#x80FD; &#x2192;</a>
+            </div>
+            <div class="quick-grid"><a class="quick" href="#study">
+                    <div class="icon">&#x1F9E0;</div>
+                    <h3>&#x8A18;&#x61B6;&#x5361;&#x7DF4;&#x7FD2;</h3>
+                    <p>&#x7FFB;&#x724C;&#x3001;&#x586B;&#x7A7A;&#x8207;&#x914D;&#x5C0D;&#xFF0C;&#x978F;&#x56FA;&#x55AE;&#x5B57;&#x8A18;&#x61B6;
+                    </p>
+                </a><a class="quick" href="#decks">
+                    <div class="icon">&#x1F4DA;</div>
+                    <h3>&#x6211;&#x7684;&#x55AE;&#x5B57;&#x5361;&#x7D44;</h3>
+                    <p>&#x5EFA;&#x7ACB;&#x8207;&#x7DE8;&#x8F2F;&#x5C08;&#x5C6C;&#x7684;&#x5B78;&#x7FD2;&#x724C;&#x7D44;
+                    </p>
+                </a><a class="quick" href="#dashboard">
+                    <div class="icon">&#x1F4C8;</div>
+                    <h3>&#x5B78;&#x7FD2;&#x5206;&#x6790;</h3>
+                    <p>&#x67E5;&#x770B;&#x7D93;&#x9A57;&#x503C;&#x3001;&#x7B49;&#x7D1A;&#x8207;&#x5B78;&#x7FD2;&#x7D00;&#x9304;
+                    </p>
+                </a><a class="quick" href="#leaderboard">
+                    <div class="icon">&#x1F3C6;</div>
+                    <h3>&#x6311;&#x6230;&#x6392;&#x884C;&#x699C;</h3>
+                    <p>&#x548C;&#x540C;&#x5B78;&#x8F03;&#x91CF;&#x55AE;&#x5B57;&#x8A18;&#x61B6;&#x6578;&#x91CF;</p>
+                </a></div>
+        </section>
+        <div class="dashboard">
+            <section class="panel" id="study">
+                <div class="heading">
+                    <h2>&#x6700;&#x8FD1;&#x5B78;&#x7FD2;&#x6D3B;&#x52D5;</h2><a
+                        href="#study">&#x5B78;&#x7FD2;&#x4E2D;&#x5FC3; &#x2192;</a>
+                </div>
+                <div class="row">
+                    <div class="badge">A</div>
+                    <div class="info"><strong>&#x5B78;&#x8853;&#x82F1;&#x6587; Academic
+                            English</strong><span>&#x4ECA;&#x65E5;&#x5DF2;&#x8907;&#x7FD2; 24
+                            &#x500B;&#x55AE;&#x5B57;</span></div><span class="status">&#x5DF2;&#x5B8C;&#x6210;</span>
+                </div>
+                <div class="row">
+                    <div class="badge">B</div>
+                    <div class="info"><strong>&#x751F;&#x6D3B;&#x6703;&#x8A71; Daily
+                            Conversation</strong><span>&#x9084;&#x6709; 12
+                            &#x500B;&#x55AE;&#x5B57;&#x5F85;&#x8907;&#x7FD2;</span></div><a class="status"
+                        href="#study">&#x7E7C;&#x7E8C; &#x2192;</a>
+                </div>
+                <div class="row">
+                    <div class="badge">C</div>
+                    <div class="info"><strong>&#x4F8B;&#x53E5;&#x642D;&#x914D;&#x7DF4;&#x7FD2; Sentence
+                            Match</strong><span>&#x4E0A;&#x6B21;&#x5B78;&#x7FD2;&#xFF1A;&#x6628;&#x5929; 20:30</span>
+                    </div><a class="status" href="#study">&#x958B;&#x59CB; &#x2192;</a>
+                </div>
+            </section>
+            <section class="panel" id="leaderboard">
+                <div class="heading">
+                    <h2>&#x672C;&#x9031;&#x6392;&#x884C;&#x699C;</h2><a href="#leaderboard">&#x5168;&#x90E8;
+                        &#x2192;</a>
+                </div>
+                <ol class="ranking">
+                    <li><span class="number">1</span><span class="rank-avatar">&#x9673;</span><span
+                            class="name">&#x9673;&#x540C;&#x5B78;</span><span class="score">1,280 XP</span></li>
+                    <li><span class="number">2</span><span class="rank-avatar">&#x6797;</span><span
+                            class="name">&#x6797;&#x540C;&#x5B78;</span><span class="score">1,150 XP</span></li>
+                    <li><span class="number">3</span><span class="rank-avatar">&#x738B;</span><span
+                            class="name">&#x738B;&#x5C0F;&#x660E;</span><span class="score">980 XP</span></li>
+                </ol>
+            </section>
+        </div>
+    </main>
+    <footer id="settings">
+        <div class="container">Wordly
+            &#x55AE;&#x5B57;&#x5B78;&#x7FD2;&#x5E73;&#x53F0;　&#x00B7;　&#x5E33;&#x865F;&#x8A2D;&#x5B9A;　&#x00B7;　&#x96B1;&#x79C1;&#x6B0A;&#x653F;&#x7B56;
+        </div>
+    </footer>
+</body>
+
+</html>
