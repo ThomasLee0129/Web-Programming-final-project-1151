@@ -1,6 +1,6 @@
 /** 網站啟動時執行一次，建立包含 SQLite 所有單字的預設牌組。 */
 import { initDatabase, getWords } from './util/database.js';
-import { initUserDatabase, userDB } from './userDatabase/userDatabase.js';
+import { initUserDatabase, userDB } from './util/userDatabase.js';
 
 const SETTING_KEY = 'defaultAllWordsDeck';
 const DEFAULT_NAME = '全部單字';

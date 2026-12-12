@@ -4,7 +4,7 @@ import {
     getAllDecks,
     createDeck,
     getDeck
-} from "../userDatabase/userDatabase.js";
+} from "../util/userDatabase.js";
 
 import { 
     getWords,

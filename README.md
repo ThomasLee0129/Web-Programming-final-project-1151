@@ -47,3 +47,5 @@
 - 多益單字庫：https://huggingface.co/datasets/kknono668/toeic-vocab-tw
 
 - SQLite
+
+- IndexedDB

@@ -32,7 +32,7 @@ getWordForms(id)	取得單字變化
 更新：加入預設牌組初始化狀態的儲存功能
 
 使用程式(AI生成)：
-- javascript\userDatabase\userDatabase.js
+- javascript\util\userDatabase.js
 
 一、提供的功能
 分類	函式	功能
@@ -61,7 +61,7 @@ getWordForms(id)	取得單字變化
 提示詞：我想要在進入網站的第一次時，建立一個預設的單字庫，是整個資料庫中的所有單字
 
 使用程式(AI生成)：
-- javascript\userDatabase\userDatabase.js
+- javascript\util\userDatabase.js
 
 
 ## 顯示所有牌組在牌組清單中

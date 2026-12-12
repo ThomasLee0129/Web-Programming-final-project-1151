@@ -2,7 +2,7 @@ import {
     initUserDatabase,
     getProfile,
     getAllDecks
-} from "../userDatabase/userDatabase.js";
+} from "../util/userDatabase.js";
 
 import { initializeWebsite } from "../siteInit.js";
 
