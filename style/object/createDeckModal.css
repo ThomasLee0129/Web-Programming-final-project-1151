@@ -1,0 +1,360 @@
+@import "/style/webColor.css";
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 後方牌組列表 */
+
+.deck-page {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.deck-page h1 {
+    margin-bottom: 8px;
+}
+
+.deck-page p {
+    color: #64748b;
+}
+
+.deck-list {
+    display: flex;
+    gap: 16px;
+    margin: 30px 0;
+}
+
+.deck-card {
+    flex: 1;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/* 按鈕 */
+
+.primary-btn,
+.secondary-btn {
+    border-radius: 8px;
+    padding: 10px 15px;
+    border: 1px solid #cbd5e1;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.secondary-btn {
+    background: white;
+    color: #334155;
+}
+
+.secondary-btn:hover {
+    background: #f1f5f9;
+}
+
+/* Modal 背景 */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.5);
+}
+
+/* Modal 主容器 */
+
+.modal-container {
+    width: min(100%, 650px);
+    height: min(90vh, 760px);
+
+    background: white;
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* 標題 */
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-header h2 {
+    margin: 0 0 5px;
+    font-size: 20px;
+}
+
+.modal-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.close-btn {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    padding: 8px 12px;
+}
+
+/* 牌組基本資訊 */
+
+.deck-info {
+    padding: 16px 22px 10px;
+}
+
+.deck-info label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.deck-info input,
+.deck-info textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.deck-info textarea {
+    resize: vertical;
+}
+
+/* 搜尋與篩選 */
+
+.word-toolbar {
+    padding: 0 22px 12px;
+}
+
+.toolbar-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+#selectedCount {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+/* 篩選器 */
+
+.filter-panel {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.filter-panel details {
+    margin-bottom: 8px;
+    padding: 8px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.filter-panel summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.filter-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 8px;
+    font-size: 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+/* 清單工具列 */
+
+.list-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 22px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+.list-toolbar label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* 單字清單 */
+
+.word-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.word-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 12px 22px;
+    border-bottom: 1px solid #e2e8f0;
+
+    cursor: pointer;
+}
+
+.word-item:hover {
+    background: #eff6ff;
+}
+
+.word-item.selected {
+    background: #eff6ff;
+}
+
+.word-checkbox {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+}
+
+.word-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.word-english {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.word-chinese {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.word-meta {
+    color: #64748b;
+    font-size: 12px;
+    text-align: right;
+}
+
+.empty-message {
+    padding: 24px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* 底部 */
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding: 15px 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#formMessage {
+    margin-right: auto;
+    font-size: 12px;
+    color: #dc2626;
+}
+
+/* 小螢幕 */
+
+@media (max-width: 600px) {
+    .modal-container {
+        height: 95vh;
+    }
+
+    .modal-header,
+    .deck-info,
+    .word-toolbar,
+    .modal-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .word-item {
+        padding: 10px 14px;
+    }
+
+    .word-meta {
+        font-size: 11px;
+    }
+}

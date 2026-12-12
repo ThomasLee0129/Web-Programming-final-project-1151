@@ -6,7 +6,7 @@ loadWordListJson();
 showWordList(WordArray);
 
 function loadWordListJson(){
-    WordArray = ["test" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh"];
+    WordArray = [["adf","aweg"], "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh" , "one" , "owefh"];
 }
 
 function showWordList(wordlist){
