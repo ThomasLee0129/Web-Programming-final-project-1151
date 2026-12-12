@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記憶卡學習 | 英文單字記憶網</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/pages.css">
+</head>
+<body class="day_mode">
+    <header class="topbar">
+        <nav class="container">
+            <a class="brand" href="../index.html"><span class="mark">W</span>Wordly</a>
+            <div class="links">
+                <a href="../index.html">首頁</a>
+                <a href="./vocabularyDeck.html">單字卡組</a>
+                <a href="./study.html" class="active">記憶卡學習</a>
+                <a href="./quiz.html">遊戲區</a>
+                <a href="./dashboard.html">個人儀表板</a>
+            </div>
+            <a class="profile" href="./dashboard.html"><span class="name">王小明</span><span class="avatar">王</span></a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h1>記憶卡學習</h1>
+        <p class="subtitle">點卡片翻牌，一面英文、一面中文。記住的標記起來，會累積經驗值。</p>
+
+        <div class="toolbar" style="justify-content:center">
+            <select id="sourceSelect">
+                <option value="all">全部單字</option>
+                <option value="wrong">只看錯題單字</option>
+            </select>
+            <button class="secondary" id="shuffleButton" type="button">隨機順序</button>
+            <span class="muted" id="progressText"></span>
+        </div>
+
+        <div class="flashcard-wrap">
+            <div class="flashcard" id="flashcard">
+                <div class="flashcard-inner">
+                    <div class="flashcard-face">
+                        <div class="big" id="cardEnglish">載入中</div>
+                        <div class="muted" id="cardKK"></div>
+                        <div class="hint">點卡片看中文</div>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                        <div class="big" id="cardChinese"></div>
+                        <div id="cardExample"></div>
+                        <div class="hint" id="cardExampleChinese"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard-actions">
+                <button class="secondary" id="prevButton" type="button">上一張</button>
+                <button class="secondary" id="unknownButton" type="button">不熟</button>
+                <button class="primary" id="knownButton" type="button">記住了 +2 XP</button>
+                <button class="secondary" id="nextButton" type="button">下一張</button>
+            </div>
+            <p class="muted" id="studyMessage"></p>
+        </div>
+    </main>
+
+    <footer><p><small>AI程式設計 期末專題 | 第-組 ‧ 共同打造而成</small></p></footer>
+    <script type="module" src="../javascript/study.js"></script>
+</body>
+</html>

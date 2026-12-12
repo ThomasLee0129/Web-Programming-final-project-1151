@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人儀表板 | 英文單字記憶網</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/pages.css">
+</head>
+<body class="day_mode">
+    <header class="topbar">
+        <nav class="container">
+            <a class="brand" href="../index.html"><span class="mark">W</span>Wordly</a>
+            <div class="links">
+                <a href="../index.html">首頁</a>
+                <a href="./vocabularyDeck.html">單字卡組</a>
+                <a href="./study.html">記憶卡學習</a>
+                <a href="./quiz.html">遊戲區</a>
+                <a href="./dashboard.html" class="active">個人儀表板</a>
+            </div>
+            <a class="profile" href="./dashboard.html"><span class="name">王小明</span><span class="avatar">王</span></a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h1>個人儀表板</h1>
+        <p class="subtitle">學習統計、記憶分析、等級與稱號。資料先存在這個瀏覽器裡。</p>
+
+        <section class="stats-strip" style="width:100%;margin:24px 0">
+            <div class="stat-card"><strong id="dashXP">0 XP</strong><span id="dashLevel">Lv.1 菜鳥學習者</span></div>
+            <div class="stat-card"><strong id="dashReviews">0</strong><span>總複習次數</span></div>
+            <div class="stat-card"><strong id="dashRate">0%</strong><span>答對率</span></div>
+            <div class="stat-card"><strong id="dashLearned">0</strong><span>學過的單字</span></div>
+        </section>
+
+        <section class="panel">
+            <h2 style="margin-top:0;color:var(--navy)">記憶分析（易錯單字排前面）</h2>
+            <div id="analysisList"><p class="muted">還沒有學習紀錄，先去記憶卡學習或遊戲區做測驗。</p></div>
+        </section>
+
+        <div class="toolbar">
+            <a class="button primary" href="./quiz.html">去做測驗</a>
+            <a class="button secondary" href="./study.html">複習記憶卡</a>
+            <span class="spacer"></span>
+            <button class="secondary" id="resetButton" type="button">清除我的學習紀錄</button>
+        </div>
+        <p class="muted">帳號登入（Google SSO）需要後端，這一版先用本機紀錄，之後接 Firebase 或後端再換。</p>
+    </main>
+
+    <footer><p><small>AI程式設計 期末專題 | 第-組 ‧ 共同打造而成</small></p></footer>
+    <script type="module" src="../javascript/dashboard.js"></script>
+</body>
+</html>

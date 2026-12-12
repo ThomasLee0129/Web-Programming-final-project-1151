@@ -1,29 +1,39 @@
-body.day_mode{
-    --home-page-border: #000000;
+/* style/webColor.css
+   延伸版：homePage.css 有 @import "./webColor.css"，但這個檔案原本還沒做。
+   顏色照 NNindex.html 的簡潔藍白排版補上，變數名稱照 homePage.css 用到的名稱。
+   之後組員想改顏色，只改這個檔案就好。 */
 
-
-    --button-color-back:#fef3c7;
-    --button-color:rgb(169, 215, 255);
-
-    --text-color:#000000;
-    --background-color-morelight:#dbdbdb;
-    --background-color:#eaeaea;
-    --background-color-moredark:#ffffff;
-
-
-
-    --card-background-color:#ffffff;
-    --card-background-border-color: #c1c1c1;
+:root,
+body.day_mode {
+    --background-color: #ffffff;
+    --background-color-morelight: #eff6ff;
+    --background-color-moredark: #dbeafe;
+    --text-color: #1e293b;
+    --navy: #172554;
+    --blue: #2563eb;
+    --sky: #dbeafe;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg: #f8fafc;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #fef3c7;
+    --shadow: 0 12px 30px rgba(30, 64, 175, .08);
 }
 
-body.dark_mode{
-    --home-page-border: #4f4f4f;
-    --text-color:#ffffff;
-
-    --background-color-morelight:#3b3b3b;
-    --background-color:#232323;
-    --background-color-moredark:#1a1a1a;
-
-    --card-background-color:#000000;
-    --card-background-border-color: #2b2b2b;
+body.night_mode {
+    --background-color: #1e293b;
+    --background-color-morelight: #172554;
+    --background-color-moredark: #334155;
+    --text-color: #f1f5f9;
+    --navy: #dbeafe;
+    --blue: #60a5fa;
+    --sky: #334155;
+    --muted: #94a3b8;
+    --line: #334155;
+    --bg: #0f172a;
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fef3c7;
+    --shadow: 0 12px 30px rgba(0, 0, 0, .35);
 }
