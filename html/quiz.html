@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遊戲區 | 英文單字記憶網</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/pages.css">
+</head>
+<body class="day_mode">
+    <header class="topbar">
+        <nav class="container">
+            <a class="brand" href="../index.html"><span class="mark">W</span>Wordly</a>
+            <div class="links">
+                <a href="../index.html">首頁</a>
+                <a href="./vocabularyDeck.html">單字卡組</a>
+                <a href="./study.html">記憶卡學習</a>
+                <a href="./quiz.html" class="active">遊戲區</a>
+                <a href="./dashboard.html">個人儀表板</a>
+            </div>
+            <a class="profile" href="./dashboard.html"><span class="name">王小明</span><span class="avatar">王</span></a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h1>單字小遊戲</h1>
+        <p class="subtitle">填空答對 +10 XP，例句選擇和圖片配對答對 +15 XP。答錯的單字會自動記到錯題紀錄。</p>
+
+        <div class="quiz-box">
+            <div class="quiz-tabs">
+                <button class="primary" id="fillTab" type="button">填空練習</button>
+                <button class="secondary" id="sentenceTab" type="button">例句選擇題</button>
+                <button class="secondary" id="imageTab" type="button">圖片配對</button>
+            </div>
+
+            <section class="panel" id="fillPanel">
+                <p class="muted" style="text-align:center">給中文，打出英文</p>
+                <div class="quiz-question" id="fillQuestion">載入中</div>
+                <div class="answer-row">
+                    <input type="text" id="fillInput" placeholder="輸入英文單字" autocomplete="off">
+                    <button class="primary" id="fillSubmit" type="button">送出</button>
+                    <button class="secondary" id="fillNext" type="button">下一題</button>
+                </div>
+                <p class="feedback" id="fillFeedback"></p>
+            </section>
+
+            <section class="panel" id="sentencePanel" hidden>
+                <p class="muted" style="text-align:center">例句挖空，選正確單字</p>
+                <div class="quiz-sentence" id="sentenceQuestion">載入中</div>
+                <div class="options" id="sentenceOptions"></div>
+                <p class="feedback" id="sentenceFeedback"></p>
+                <div class="answer-row">
+                    <button class="secondary" id="sentenceNext" type="button">下一題</button>
+                </div>
+            </section>
+
+            <section class="panel" id="imagePanel" hidden>
+                <p class="muted" style="text-align:center">給英文單字，選正確的圖片（四選一）</p>
+                <div class="quiz-question" id="imageQuestion">載入中</div>
+                <p class="muted" style="text-align:center" id="imageTimer"></p>
+                <div class="options picture-options" id="imageOptions"></div>
+                <p class="feedback" id="imageFeedback"></p>
+                <div class="answer-row">
+                    <button class="secondary" id="imageNext" type="button">下一題</button>
+                </div>
+            </section>
+
+            <p class="muted" style="text-align:center" id="roundScore"></p>
+
+            <section class="panel" style="margin-top:24px">
+                <h2 style="margin-top:0;color:var(--navy)">錯題紀錄</h2>
+                <div id="wrongList"><p class="muted">還沒有錯題。</p></div>
+                <a class="button secondary" href="./study.html">去複習錯題單字</a>
+            </section>
+        </div>
+    </main>
+
+    <footer><p><small>AI程式設計 期末專題 | 第-組 ‧ 共同打造而成</small></p></footer>
+    <script type="module" src="../javascript/quiz.js"></script>
+</body>
+</html>

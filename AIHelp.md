@@ -31,3 +31,15 @@ getWordForms(id)	取得單字變化
 
 使用程式(AI生成)：javascript\util\Dexie.js
 
+## Wordly 延伸版頁面與功能
+
+提示詞：正式首頁是 index.html，缺的 CSS、JS 和頁面還沒做，請照原本排版延伸、不改組員想法、文字檔不要動，盡可能把單字卡組、記憶卡翻牌、填空測驗、例句選擇題、錯題紀錄、學習分析和單字庫匯入做出來。
+
+使用程式(AI生成)：
+- index.html（保留原結構，補連結與隨機單字）
+- html/vocabularyDeck.html、html/study.html、html/quiz.html、html/dashboard.html
+- style/webColor.css、style/style.css、style/pages.css（style/homePage.css 為組員原檔）
+- javascript/main.js、javascript/deck.js、javascript/study.js、javascript/quiz.js、javascript/dashboard.js
+- javascript/util/database.js（照 jsfunction.md 函式名稱，內建範例單字 + 匯入 JSON/CSV）
+- javascript/util/storage.js（localStorage 學習紀錄、XP、牌組）
+- data/words.json（範例單字庫）

@@ -1,52 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的單字牌組 | 英文單字記憶網</title>
-    <link rel="stylesheet" href="/style/style.css">
-    <link rel="stylesheet" href="/style/vocabularyDeckStyle.css">
+    <title>單字卡組 | 英文單字記憶網</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/pages.css">
 </head>
-
 <body class="day_mode">
     <header class="topbar">
         <nav class="container">
-
-            <a class="brand" href="../../index.html"><span class="mark">W</span>Wordly</a>
-
+            <a class="brand" href="../index.html"><span class="mark">W</span>Wordly</a>
             <div class="links">
-                <a href="index.html">首頁</a>
-                <a href="/html/vocabularyDeck.html">單字卡組</a>
-                <a href="#study">記憶卡學習</a>
-                <a href="#dashboard">遊戲區</a>
-                <a href="#leaderboard">個人儀表板</a>
+                <a href="../index.html">首頁</a>
+                <a href="./vocabularyDeck.html" class="active">單字卡組</a>
+                <a href="./study.html">記憶卡學習</a>
+                <a href="./quiz.html">遊戲區</a>
+                <a href="./dashboard.html">個人儀表板</a>
             </div>
-
-            <a class="profile" href="#settings">
-
-                <span>王小明</span><span class="avatar">王</span>
-
-            </a>
+            <a class="profile" href="./dashboard.html"><span class="name">王小明</span><span class="avatar">王</span></a>
         </nav>
     </header>
 
+    <main class="page">
+        <h1>我的單字卡組</h1>
+        <p class="subtitle">勾選想要的單字區塊，組成一個卡組就好。單字庫可以從外面匯入 JSON 或 CSV。</p>
 
-    <main>
-        <div class="vocabularyDeck_bar">
-            <form action="/search" method="get">
-                <input type="search" id="site-search" name="q" placeholder="搜尋牌組" required>
-                <button type="submit">搜尋</button>
-            </form>
-
-            <a href="" class="addNewVocabularyDeck">新增卡組<img src="" alt="新增卡組"></a>
+        <div class="toolbar">
+            <span class="muted" id="wordBankInfo"></span>
+            <span class="spacer"></span>
+            <label class="button secondary" for="importFile">匯入單字庫</label>
+            <input type="file" id="importFile" accept=".json,.csv" hidden>
+            <button class="secondary" id="resetImport" type="button">還原範例單字</button>
         </div>
+        <p class="muted" id="importMessage"></p>
 
-        <div class="vocabularyDeck">
-            
-        </div>
+        <section class="panel">
+            <h2 style="margin-top:0;color:var(--navy)">建立卡組</h2>
+            <p class="muted">先勾選要哪些區塊的單字，再取名字建立。匯入很多單字也不會把版面塞滿。</p>
+            <div class="category-checks" id="categoryChecks"></div>
+            <div class="toolbar">
+                <input type="text" id="newDeckName" placeholder="卡組名稱，例如：我的英文">
+                <button class="primary" id="createDeck" type="button">建立卡組</button>
+                <span class="muted" id="selectedInfo"></span>
+            </div>
+        </section>
+
+        <h2 style="margin-top:36px">我的卡組</h2>
+        <div class="deck-grid" id="customDecks"></div>
+
+        <h2>預設牌組</h2>
+        <div class="deck-grid" id="presetDecks"></div>
     </main>
 
+    <footer><p><small>AI程式設計 期末專題 | 第-組 ‧ 共同打造而成</small></p></footer>
+    <script type="module" src="../javascript/deck.js"></script>
 </body>
-
 </html>
