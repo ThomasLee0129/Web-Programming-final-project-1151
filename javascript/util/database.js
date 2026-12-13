@@ -163,7 +163,7 @@ export async function getAllWords() {
 
     const allWords = [];
 
-    const limit = 1000;
+    const limit = 100;
     let offset = 0;
 
     while (true) {

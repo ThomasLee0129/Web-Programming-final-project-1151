@@ -2,8 +2,10 @@ body.day_mode{
     --home-page-border: #000000;
 
 
-    --button-color-back:#fef3c7;
-    --button-color:rgb(169, 215, 255);
+    --button-color-back:#ffefaf;
+    --button-color:rgb(154, 208, 255);
+
+    --mark-color:#0073ff;
 
     --text-color:#000000;
     --background-color-morelight:#dbdbdb;
@@ -18,8 +20,13 @@ body.day_mode{
 
 body.dark_mode{
     --home-page-border: #4f4f4f;
-    --text-color:#ffffff;
 
+    --button-color-back:#ffcc00;
+    --button-color:rgb(0, 136, 255);
+
+    --mark-color:#0073ff;
+
+    --text-color:#ffffff;
     --background-color-morelight:#3b3b3b;
     --background-color:#232323;
     --background-color-moredark:#1a1a1a;

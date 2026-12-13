@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人儀表板 | Wordly</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/pages.css">
+    <link rel="stylesheet" href="../style/dashboard.css">
+</head>
+<body class="day_mode">
+    <header class="topbar"><nav class="container">
+        <a class="brand" href="../index.html"><span class="mark">W</span>Wordly</a>
+        <div class="links"><a href="../index.html">首頁</a><a href="./vocabularyDeck.html">單字卡組</a><a href="./study.html">記憶學習</a><a href="./quiz.html">遊戲練習</a><a href="./dashboard.html" class="active">個人儀表板</a></div>
+        <a class="profile" href="./dashboard.html"><span class="name">Player01</span><span class="avatar">P</span></a>
+    </nav></header>
+    <main class="page dashboard-page">
+        <div class="dashboard-heading"><div><p class="eyebrow">WORDLY PROFILE</p><h1>個人儀表板</h1><p class="subtitle">查看你的學習進度、記憶狀況與最近活動。</p></div><div class="dashboard-actions"><button class="button secondary" id="exportButton" type="button">匯出資料</button><button class="button secondary" id="importButton" type="button">匯入資料</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
+        <section class="dashboard-grid dashboard-overview" aria-label="學習總覽">
+            <article class="panel level-card"><div class="level-card-top"><div><p class="card-kicker">CURRENT LEVEL</p><h2 id="dashLevel">Lv.1 初學者</h2></div><strong id="dashXP">0 XP</strong></div><div class="experience-track" aria-label="等級經驗進度"><div id="experienceValue" class="experience-value" style="width:0%"></div></div><div class="experience-labels"><span id="experienceCurrent">0 XP</span><span id="experienceNext">100 XP</span></div><p id="experienceHint" class="muted">再累積 100 XP 升到下一級</p></article>
+            <div class="stats-strip dashboard-stats"><div class="stat-card"><strong id="dashReviews">0</strong><span>總複習次數</span></div><div class="stat-card"><strong id="dashRate">0%</strong><span>答題正確率</span></div><div class="stat-card"><strong id="dashLearned">0</strong><span>已學單字</span></div></div>
+        </section>
+        <section class="panel activity-panel"><div class="section-heading"><div><p class="card-kicker">ACTIVITY</p><h2>最近 14 天學習活動</h2></div><div class="chart-legend"><span><i class="legend-dot new"></i>學習新單字</span><span><i class="legend-dot review"></i>複習</span></div></div><div id="activityChart" class="activity-chart" role="img" aria-label="最近 14 天單字學習與複習量"></div></section>
+        <section class="panel analysis-panel"><div class="section-heading"><div><p class="card-kicker">MEMORY</p><h2>單字記憶分析</h2></div><span class="muted">依記憶分數排序</span></div><div id="analysisList"><p class="muted">目前還沒有學習紀錄。</p></div></section>
+        <div class="toolbar dashboard-toolbar"><a class="button primary" href="./quiz.html">開始測驗</a><a class="button secondary" href="./study.html">複習單字</a><span class="spacer"></span><button class="secondary" id="resetButton" type="button">清除學習紀錄</button></div>
+    </main>
+    <footer><p><small>AI 程式設計期末專題 | Wordly</small></p></footer>
+    <script type="module" src="../javascript/header.js"></script><script type="module" src="../javascript/pageJs/dashboard-new.js"></script>
+</body>
+</html>

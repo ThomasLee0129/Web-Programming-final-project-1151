@@ -1,0 +1,316 @@
+@import "/style/webColor.css";
+
+.deck-words-page {
+    width: 80%;
+    margin: 0 auto;
+    padding: 28px 0 60px;
+    display: block;
+}
+
+.deck-words-header {
+    margin-bottom: 18px;
+}
+
+.back-link {
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.deck-words-header h1 {
+    margin-top: 8px;
+    color: var(--text-color);
+}
+
+.deck-words-header p {
+    color: var(--text-color);
+}
+
+.deck-words-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    background-color: var(--background-color-moredark);
+    box-shadow: 0 6px var(--background-color-morelight);
+    border-radius: 80px;
+}
+
+.deck-words-toolbar form {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    background-color: var(--background-color);
+    border-radius: 50px;
+}
+
+.deck-words-toolbar input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+}
+
+.deck-words-toolbar button {
+    border: 0;
+    border-radius: 50px;
+    min-height: 38px;
+    padding: 0 18px;
+    background-color: var(--background-color-morelight);
+    color: var(--text-color);
+    cursor: pointer;
+    font: inherit;
+}
+
+.deck-words-toolbar button:hover {
+    background-color: var(--button-color);
+    font-weight: 700;
+}
+
+.filter-button {
+    margin-right: 0;
+}
+
+.deck-filter-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 18px;
+    padding: 18px;
+    background-color: var(--background-color-moredark);
+    border-radius: 18px;
+    box-shadow: 0 6px var(--background-color-morelight);
+}
+
+.filter-group {
+    min-width: 150px;
+    flex: 1;
+}
+
+.filter-group h2 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.filter-group label {
+    display: block;
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+.filter-group input {
+    margin-right: 6px;
+    accent-color: #0073ff;
+}
+
+.clear-filter-button {
+    border: 0;
+    border-radius: 50px;
+    padding: 8px 14px;
+    background-color: var(--background-color-morelight);
+    color: var(--text-color);
+    cursor: pointer;
+    font: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.word-count {
+    margin: 24px 0 12px;
+    color: var(--text-color);
+}
+
+.deck-word-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+    gap: 14px;
+}
+
+.deck-word-card {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 18px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 22px;
+    background-color: var(--background-color-moredark);
+    color: var(--text-color);
+    box-shadow: 0 6px var(--background-color-morelight);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.deck-word-card:hover {
+    transform: translateY(6px);
+    border: 1.5px var(--mark-color) solid;
+    box-shadow: 0 0px var(--background-color-morelight);
+}
+
+.deck-word-card strong {
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.deck-word-card.is-long-word strong {
+    font-size: clamp(.9rem, 1.7vw, 1.25rem);
+}
+
+.deck-word-card span,
+.deck-word-card small {
+    font-size: 1rem;
+    text-align: center;
+}
+
+.deck-word-card small {
+    font-size: .9rem;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 30px 0 4px;
+}
+
+.page-button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--background-color-morelight);
+    border-radius: 10px;
+    background-color: var(--background-color-moredark);
+    color: var(--text-color);
+    cursor: pointer;
+    font: inherit;
+}
+
+.page-button:hover,
+.page-button.current {
+    background-color: var(--mark-color);
+    border-color: var(--mark-color);
+    color: var(--text-color);
+    font-weight: 800;
+}
+
+.pagination-ellipsis {
+    min-width: 18px;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.word-detail-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background-color: #00000099;
+}
+
+.word-detail-modal {
+    position: relative;
+    width: min(760px, 92vw);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 34px;
+    box-sizing: border-box;
+    border-radius: 26px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    box-shadow: 0 10px 30px #00000055;
+    
+    scrollbar-width: none;
+}
+
+.detail-close-button {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    border: 0;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.word-detail-modal>div>h2 {
+    margin-bottom: 18px;
+    font-size: 2rem;
+}
+
+.detail-section {
+    padding: 12px 0;
+    border-top: 1px solid var(--background-color-morelight);
+}
+
+.detail-section h3 {
+    margin-bottom: 3px;
+    font-size: 1rem;
+}
+
+.detail-section-content {
+    white-space: pre-line;
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .deck-words-page {
+        width: 92%;
+    }
+
+    .deck-words-toolbar {
+        border-radius: 22px;
+    }
+
+    .deck-filter-panel {
+        display: block;
+    }
+
+    .filter-group {
+        margin-bottom: 12px;
+    }
+
+    .word-detail-modal {
+        padding: 28px 20px;
+    }
+
+    .deck-word-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .deck-word-card {
+        padding: 10px;
+    }
+
+    .deck-word-card strong {
+        font-size: 1rem;
+    }
+
+    .deck-word-card.is-long-word strong {
+        font-size: .78rem;
+    }
+}

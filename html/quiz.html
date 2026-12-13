@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>遊戲練習 | Wordly</title>
+  <link rel="stylesheet" href="../style/style.css">
+  <link rel="stylesheet" href="../style/pages.css">
+  <link rel="stylesheet" href="../style/quiz.css">
+</head>
+<body class="day_mode">
+  <header class="topbar"><nav class="container">
+    <a class="brand" href="../index.html"><span class="mark">W</span>Wordly</a>
+    <div class="links"><a href="../index.html">首頁</a><a href="./vocabularyDeck.html">我的牌組</a><a href="./study.html">記憶學習</a><a href="./quiz.html" class="active">遊戲練習</a><a href="./dashboard.html">個人儀表板</a></div>
+    <a class="profile" href="./dashboard.html"><span class="name">學習者</span><span class="avatar">學</span></a>
+  </nav></header>
+  <main class="page quiz-page">
+    <h1>單字小遊戲</h1>
+    <p class="subtitle">用輕鬆的練習加深記憶，答對會提升熟悉度。</p>
+    <div class="quiz-box">
+      <div class="quiz-toolbar" aria-label="遊戲選擇">
+        <div class="quiz-tabs">
+          <button class="primary" id="fillTab" type="button">填空練習</button>
+          <button class="secondary" id="sentenceTab" type="button">例句選擇題</button>
+          <button class="secondary is-locked" id="imageTab" type="button" disabled aria-label="圖片配對，已鎖定">🔒 圖片配對</button>
+        </div>
+        <label class="deck-picker" for="deckSelect">選擇牌組
+          <select id="deckSelect"><option value="">載入牌組中…</option></select>
+        </label>
+      </div>
+      <section class="panel game-panel" id="fillPanel">
+        <p class="muted game-hint">看中文，輸入對應的英文單字</p>
+        <div class="quiz-question" id="fillQuestion">載入題目中…</div>
+        <div class="answer-row"><input type="text" id="fillInput" placeholder="輸入英文單字" autocomplete="off"><button class="primary" id="fillSubmit" type="button">送出</button><button class="secondary" id="fillNext" type="button">下一題</button></div>
+        <p class="feedback" id="fillFeedback" aria-live="polite"></p>
+      </section>
+      <section class="panel game-panel" id="sentencePanel" hidden>
+        <p class="muted game-hint">例句挖空，選出最適合的單字</p>
+        <div class="quiz-sentence" id="sentenceQuestion">載入題目中…</div>
+        <div class="options" id="sentenceOptions"></div>
+        <p class="feedback" id="sentenceFeedback" aria-live="polite"></p>
+        <div class="answer-row"><button class="secondary" id="sentenceNext" type="button">下一題</button></div>
+      </section>
+      <section class="panel game-panel image-panel" id="imagePanel" hidden aria-hidden="true"></section>
+      <p class="round-score" id="roundScore" aria-live="polite"></p>
+      <section class="panel wrong-panel"><h2>錯題紀錄</h2><div id="wrongList"><p class="muted">載入中…</p></div><a class="button secondary" href="./study.html">前往錯題複習</a></section>
+    </div>
+  </main>
+  <footer><p><small>AI程式設計 期末專題 | 第2組 ‧ 共同打造而成</small></p></footer>
+  <script type="module" src="../javascript/header.js"></script>
+  <script type="module" src="../javascript/pageJs/quiz.js"></script>
+</body>
+</html>

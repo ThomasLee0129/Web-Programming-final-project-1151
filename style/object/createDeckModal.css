@@ -13,7 +13,7 @@ textarea:focus-visible {
 
 /* 後方牌組列表 */
 
-.deck-page {
+/* .deck-page {
     max-width: 1100px;
     margin: 50px auto;
     padding: 20px;
@@ -24,7 +24,7 @@ textarea:focus-visible {
 }
 
 .deck-page p {
-    color: #64748b;
+    color: var(--text-color);
 }
 
 .deck-list {
@@ -39,7 +39,7 @@ textarea:focus-visible {
     background: white;
     border-radius: 12px;
     border: 1px solid #e2e8f0;
-}
+} */
 
 /* 按鈕 */
 
@@ -52,7 +52,7 @@ textarea:focus-visible {
 
 .primary-btn {
     background: #2563eb;
-    color: white;
+    color: var(--text-color);
     border-color: #2563eb;
 }
 
@@ -62,7 +62,7 @@ textarea:focus-visible {
 
 .secondary-btn {
     background: white;
-    color: #334155;
+    color: var(--text-color);
 }
 
 .secondary-btn:hover {
@@ -118,7 +118,7 @@ textarea:focus-visible {
 
 .modal-header p {
     margin: 0;
-    color: #64748b;
+    color: var(--text-color);
     font-size: 13px;
 }
 
@@ -170,7 +170,7 @@ textarea:focus-visible {
 }
 
 #selectedCount {
-    color: #2563eb;
+    color: var(--text-color);
     font-weight: bold;
 }
 
@@ -246,7 +246,7 @@ textarea:focus-visible {
     border-bottom: 1px solid #e2e8f0;
 
     font-size: 12px;
-    color: #64748b;
+    color: var(--text-color);
 }
 
 .list-toolbar label {
@@ -300,20 +300,20 @@ textarea:focus-visible {
 }
 
 .word-chinese {
-    color: #64748b;
+    color: var(--text-color);
     font-size: 12px;
     margin-top: 4px;
 }
 
 .word-meta {
-    color: #64748b;
+    color: var(--text-color);
     font-size: 12px;
     text-align: right;
 }
 
 .empty-message {
     padding: 24px;
-    color: #64748b;
+    color: var(--text-color);
     text-align: center;
 }
 
@@ -332,7 +332,7 @@ textarea:focus-visible {
 #formMessage {
     margin-right: auto;
     font-size: 12px;
-    color: #dc2626;
+    color: var(--text-color);
 }
 
 /* 小螢幕 */
@@ -356,5 +356,391 @@ textarea:focus-visible {
 
     .word-meta {
         font-size: 11px;
+    }
+}
+
+/* 牌組建立視窗：沿用網站色彩並支援響應式排版 */
+.modal-overlay {
+    padding: clamp(10px, 3vw, 28px);
+    background-color: #00000088;
+}
+
+.modal-container {
+    width: min(920px, 100%);
+    height: min(92vh, 820px);
+    max-height: calc(100vh - 20px);
+    background-color: var(--background-color-moredark);
+    color: var(--text-color);
+    border: 1px solid var(--background-color-morelight);
+    border-radius: 24px;
+    box-shadow: 0 14px 36px #00000033;
+}
+
+.modal-header {
+    padding: 20px clamp(16px, 3vw, 30px);
+    background-color: var(--background-color-moredark);
+    border-bottom: 1px solid var(--background-color-morelight);
+}
+
+.modal-header h2 {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    color: var(--text-color);
+}
+
+.modal-header p {
+    color: var(--text-color);
+    opacity: .65;
+}
+
+.close-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--background-color-morelight);
+    color: var(--text-color);
+    font-size: 1.35rem;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.secondary-btn:hover {
+    background-color: var(--button-color);
+}
+
+.primary-btn,
+.secondary-btn {
+    min-height: 38px;
+    border: 0;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background-color: var(--mark-color, #0073ff);
+    color: var(--text-color);
+}
+
+.primary-btn:hover {
+    background-color: #005dcc;
+}
+
+.secondary-btn {
+    background-color: var(--background-color-morelight);
+    color: var(--text-color);
+}
+
+.deck-info {
+    display: grid;
+    grid-template-columns: minmax(150px, .7fr) minmax(250px, 1.3fr);
+    column-gap: 18px;
+    align-items: center;
+    padding: 22px clamp(16px, 3vw, 30px) 12px;
+}
+
+.deck-info label {
+    margin: 0;
+    align-self: start;
+    color: var(--text-color);
+}
+
+.deck-info input,
+.deck-info textarea,
+.search-row input {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 12px;
+    border: 1px solid var(--background-color-morelight);
+    border-radius: 14px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.deck-info input,
+.search-row input {
+    min-height: 42px;
+}
+
+.deck-info textarea {
+    min-height: 74px;
+    resize: vertical;
+}
+
+.word-toolbar {
+    padding: 8px clamp(16px, 3vw, 30px) 14px;
+}
+
+.toolbar-title {
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+#selectedCount {
+    color: var(--mark-color, #0073ff);
+}
+
+.search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-row input {
+    margin: 0;
+    padding: 8px 14px;
+}
+
+.filter-panel {
+    max-height: 26vh;
+    margin-top: 12px;
+    padding: 12px;
+    overflow-y: auto;
+    background-color: var(--background-color);
+    border: 1px solid var(--background-color-morelight);
+    border-radius: 16px;
+}
+
+.filter-panel details {
+    background-color: var(--background-color-moredark);
+    border-color: var(--background-color-morelight);
+}
+
+.filter-options label {
+    background-color: var(--background-color);
+    border-color: var(--background-color-morelight);
+    color: var(--text-color);
+}
+
+.list-toolbar {
+    padding: 10px clamp(16px, 3vw, 30px);
+    background-color: var(--background-color);
+    border-color: var(--background-color-morelight);
+    color: var(--text-color);
+}
+
+.word-list {
+    min-height: 120px;
+    background-color: var(--background-color-moredark);
+}
+
+.word-item {
+    padding: 12px clamp(16px, 3vw, 30px);
+    border-color: var(--background-color-morelight);
+}
+
+.word-item:hover,
+.word-item.selected {
+    background-color: var(--button-color);
+}
+
+.word-english,
+.word-chinese,
+.word-meta {
+    color: var(--text-color);
+}
+
+.word-chinese,
+.word-meta,
+.empty-message {
+    opacity: .68;
+}
+
+.modal-footer {
+    flex-wrap: wrap;
+    padding: 14px clamp(16px, 3vw, 30px);
+    background-color: var(--background-color-moredark);
+    border-color: var(--background-color-morelight);
+}
+
+@media (max-width: 680px) {
+    .modal-container {
+        height: 96vh;
+        border-radius: 18px;
+    }
+
+    .deck-info {
+        display: block;
+        padding-top: 16px;
+    }
+
+    .deck-info label {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .search-row {
+        grid-template-columns: 1fr;
+    }
+
+    .search-row .secondary-btn {
+        width: 100%;
+    }
+
+    .list-toolbar {
+        gap: 8px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .modal-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #formMessage {
+        grid-column: 1 / -1;
+        margin-right: 0;
+    }
+
+    .modal-footer .secondary-btn,
+    .modal-footer .primary-btn {
+        width: 100%;
+    }
+}
+
+/* 圓形勾選框 */
+.word-checkbox {
+    position: relative;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    appearance: none;
+    border: 2px solid #94a3b8;
+    border-radius: 50%;
+    background-color: var(--background-color-moredark);
+    cursor: pointer;
+}
+
+.word-checkbox:checked {
+    border-color: #0073ff;
+    background-color: #0073ff;
+}
+
+.word-checkbox:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* 建立牌組視窗最後覆寫：避免全域 footer 樣式把按鈕推出視窗 */
+.modal-container {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+footer.modal-footer {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.deck-info,
+.word-toolbar,
+.list-toolbar {
+    flex-shrink: 0;
+}
+
+/* 讓單字清單佔用更多可用高度，清單本身不顯示右側捲軸 */
+.word-list {
+    flex: 1 1 auto;
+    min-height: 260px;
+    max-height: 48vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width:thin;
+}
+
+.word-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* 隱藏原生勾選框，但保留 label 點擊與鍵盤操作 */
+.word-item {
+    position: relative;
+    transition: background-color .15s ease;
+}
+
+.word-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.word-item.selected,
+.word-item:has(.word-checkbox:checked) {
+    background-color: #a9d7ff;
+}
+
+.word-item:focus-within {
+    outline: 2px solid #0073ff;
+    outline-offset: -2px;
+}
+
+/* 最後覆寫隱藏規則，讓圓形勾選框確實顯示 */
+.word-checkbox {
+    position: relative;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    appearance: none;
+    border: 2px solid #94a3b8;
+    border-radius: 50%;
+    background-color: var(--background-color-moredark);
+    cursor: pointer;
+}
+
+.word-checkbox:checked {
+    border-color: #0073ff;
+    background-color: #0073ff;
+}
+
+.word-checkbox:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+@media (max-width: 680px) {
+    .word-list {
+        min-height: 220px;
+        max-height: 50vh;
+    }
+
+    footer.modal-footer {
+        position: static;
     }
 }

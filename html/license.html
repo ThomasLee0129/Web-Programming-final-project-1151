@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首頁 | 英文單字記憶網</title>
+    <link rel="stylesheet" href="../style/homePage.css">
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/webColor.css">
+
+    <style>
+        main{
+            display: flex;
+            width: 60%;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+        main p, h1, h2{
+            width: 60%;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+
+<body class="day_mode">
+    <header class="topbar">
+        <nav class="container">
+
+            <a class="brand" href="../index.html"><span class="mark">W</span>Wordly</a>
+
+            <div class="links">
+                <a href="../index.html" class="active">首頁</a>
+                <a href="./vocabularyDeck.html">單字卡組</a>
+                <a href="./study.html">記憶卡學習</a>
+                <a href="./quiz.html">遊戲區</a>
+                <a href="./dashboard.html">個人儀表板</a>
+            </div>
+
+            <a class="profile" href="#settings">
+
+                <span class="name" id="userName">王小明</span><span class="avatar" id="avatar">王</span>
+
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>資料來源與授權</h1>
+        <p>本專案為學校期末專題，目的為開發 英文單字學習網站。</p>
+
+        <h2>第三方資料集</h2>
+        <p><strong>資料集名稱</strong>：toeic-vocab-tw (完整 TOEIC 單字庫)</p>
+
+        <p><strong>原作者</strong>：kknono668 (YANG SHIH WEI)</p>
+
+        <p><strong>資料來源</strong>：[https://huggingface.co/datasets/kknono668/toeic-vocab-tw](https://huggingface.co/datasets/kknono668/toeic-vocab-tw)</p>
+
+        <p><strong>授權方式</strong>： Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</p>
+
+        <p><strong>授權網址</strong>： https://creativecommons.org/licenses/by-sa/4.0/</p>
+
+        <h2>資料使用方式</h2>
+        <p>本專案使用該資料集提供英文單字學習、 單字卡、測驗與學習進度分析功能。</p>
+
+        <p><strong>資料修改情形</strong>： 資料集使用SQLite轉換為資料庫(words.db)</p>
+
+        <p>本專案對原資料集所作的衍生資料， 依 CC BY-SA 4.0 授權釋出。</p>
+
+        <h2>程式碼授權</h2>
+        <p>本專案自行開發的網站程式碼， 與第三方資料集分別管理授權。</p>
+    </main>
+
+    <footer>
+        <p><small>AI程式設計 期末專題 | 第2組 ‧ 共同打造而成</small></p>
+        <p><small>© 2026 英文單字記憶網</small></p>
+        <p><small>本網站使用依 CC BY-SA 4.0 授權之第三方英文單字資料集。資料來源、作者及修改說明請參閱「<a
+                    style="text-decoration: underline solid var(--text-color) 1px;"
+                    href="./html/license.html">資料來源與授權</a>」。</small></p>
+    </footer>
+    <script type="module" src="../javascript/header.js"></script>
+</body>
+
+</html>

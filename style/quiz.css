@@ -1,0 +1,238 @@
+#deckSelect{
+    background-color: var(--background-color-moredark);
+    box-shadow: 0 4px 0 var(--background-color-morelight);
+}
+
+#fillInput{
+    background-color: var(--background-color-moredark);
+    box-shadow: 0 4px 0 var(--background-color-morelight);
+}
+
+.quiz-page {
+    align-items: stretch;
+}
+
+.quiz-box {
+    width: min(980px, 100%);
+}
+
+.quiz-toolbar {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 18px 0 24px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--background-color);
+    box-shadow: var(--shadow);
+}
+
+.quiz-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quiz-tabs button {
+    margin: 0;
+}
+
+.quiz-tabs .is-locked {
+    color: var(--text-color);
+    background: #e5e7eb;
+    border-color: #d1d5db;
+    box-shadow: 0 5px #c4c8cf;
+}
+
+.deck-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-color);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.deck-picker select {
+    min-width: 180px;
+}
+
+.game-panel {
+    min-height: 310px;
+    text-align: center;
+    animation: panel-in .3s ease;
+}
+
+.game-hint {
+    margin: 0 0 22px;
+}
+
+.quiz-question,
+.quiz-sentence {
+    display: grid;
+    place-items: center;
+    min-height: 90px;
+    padding: 18px;
+    color: var(--text-color);
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    font-weight: 900;
+}
+
+.quiz-sentence {
+    min-height: 110px;
+    font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+    line-height: 1.7;
+}
+
+.answer-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.answer-row input {
+    min-width: min(320px, 100%);
+}
+
+.feedback {
+    min-height: 30px;
+    margin: 20px 0 0;
+}
+
+.feedback-result {
+    display: inline-block;
+    animation: feedback-pop .4s ease;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 700px;
+    margin: 12px auto 0;
+}
+
+.option {
+    min-height: 54px;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--background-color-moredark);
+    color: var(--text-color);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s, background .2s, border-color .2s;
+}
+
+.option:hover:not(:disabled) {
+    transform: translateY(-3px);
+    border-color: #16a3d8;
+}
+
+.option.correct-option {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: var(--text-color);
+    animation: feedback-pop .4s ease;
+}
+
+.option.wrong-option {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: var(--text-color);
+}
+
+.round-score {
+    min-height: 28px;
+    margin: 22px 0;
+    text-align: center;
+    color: var(--text-color);
+    font-weight: 900;
+}
+
+.score-pop {
+    animation: score-pop .45s ease;
+}
+
+.wrong-panel {
+    margin-top: 0;
+}
+
+.wrong-panel h2 {
+    margin-top: 0;
+    color: var(--text-color);
+}
+
+.wrong-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+@keyframes panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes feedback-pop {
+    0% {
+        transform: scale(.85);
+        opacity: .3;
+    }
+
+    70% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes score-pop {
+    50% {
+        color: var(--text-color);
+        transform: scale(1.12);
+    }
+}
+
+@media (max-width: 650px) {
+    .quiz-toolbar {
+        align-items: stretch;
+    }
+
+    .deck-picker {
+        justify-content: space-between;
+    }
+
+    .deck-picker select {
+        min-width: 0;
+        width: 60%;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .wrong-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+}

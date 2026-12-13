@@ -26,7 +26,7 @@ header .homePageLoge {
     margin: 1.5vw;
     font-size: 3vw;
     text-decoration: none;
-    color: black;
+    color: var(--text-color);
 }
 
 header button{

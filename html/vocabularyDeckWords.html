@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>牌組單字 | Wordly</title>
+    <link rel="stylesheet" href="/style/style.css">
+    <link rel="stylesheet" href="/style/vocabularyDeckWordsStyle.css">
+</head>
+
+<body class="day_mode">
+    <header class="topbar">
+        <nav class="container">
+            <a class="brand" href="../../index.html"><span class="mark">W</span>Wordly</a>
+            <div class="links">
+                <a href="../../index.html">首頁</a>
+                <a href="vocabularyDeck.html" class="active">單字牌組</a>
+                <a href="study.html">記憶學習</a>
+                <a href="quiz.html">遊戲區</a>
+                <a href="dashboard.html">個人儀表板</a>
+            </div>
+            <a class="profile" href="#settings">
+                <span class="name" id="userName">使用者</span>
+                <span class="avatar" id="avatar">U</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="deck-words-page">
+        <section class="deck-words-header">
+            <a class="back-link" href="vocabularyDeck.html">← 返回牌組</a>
+            <h1 id="deckTitle">牌組單字</h1>
+            <p id="deckDescription"></p>
+        </section>
+
+        <section class="deck-words-toolbar" aria-label="搜尋與篩選">
+            <form id="wordSearchForm">
+                <input type="search" id="deckWordSearch" placeholder="搜尋中文或英文">
+                <button type="submit">搜尋</button>
+            </form>
+            <button id="filterToggleBtn" class="filter-button" type="button" aria-expanded="false">篩選</button>
+        </section>
+
+        <section id="filterPanel" class="deck-filter-panel hidden">
+            <div class="filter-group" data-filter="star_rating"><h2>星等</h2></div>
+            <div class="filter-group" data-filter="toeic_score_range"><h2>TOEIC 分數區間</h2></div>
+            <div class="filter-group" data-filter="category"><h2>分類</h2></div>
+            <div class="filter-group" data-filter="parts_of_speech"><h2>詞性</h2></div>
+            <button id="clearFiltersBtn" class="clear-filter-button" type="button">清除篩選</button>
+        </section>
+
+        <p id="wordCount" class="word-count">顯示 0 個單字</p>
+        <section id="deckWordList" class="deck-word-list" aria-live="polite"></section>
+        <nav id="pagination" class="pagination" aria-label="單字清單分頁"></nav>
+    </main>
+
+    <div id="wordDetailOverlay" class="word-detail-overlay hidden">
+        <section class="word-detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailEnglish">
+            <button id="closeDetailBtn" class="detail-close-button" type="button" aria-label="關閉">×</button>
+            <div id="wordDetailContent"></div>
+        </section>
+    </div>
+
+    <script type="module" src="../javascript/header.js"></script>
+    <script type="module" src="/javascript/pageJs/vocabularyDeckWords.js"></script>
+</body>
+</html>

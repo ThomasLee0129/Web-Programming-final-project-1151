@@ -34,7 +34,7 @@ main {
 
 
     background-color: var(--background-color);
-    margin: 8px;
+    margin: 6px;
     border-radius: 50px;
 
 }
@@ -57,7 +57,7 @@ main {
     padding: 6px 6px;
     border: none;
     width: 80px;
-    height: 34px;
+    height: 40px;
     border-radius: 50px;
 
     background: var(--background-color-morelight);
@@ -112,19 +112,77 @@ main {
 
 .vocabulary-deck{
 
-    height: 400px;
+    min-height: 220px;
     box-sizing: border-box;
-    padding: 10px;
+    padding: 28px 30px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
+    position: relative;
+    display: block;
 
     box-shadow: 0px 6px var(--background-color-morelight);
 
     border-radius: 26px;
     background-color: var(--background-color-moredark);
+    cursor: pointer;
+
+    transition-duration: 0.2s;
+}
+
+.vocabulary-deck:hover{
+    transform: translateY(6px);
+    box-shadow: 0px 0px var(--background-color-morelight);
+    border: 1.5px var(--mark-color) solid;
+}
+
+.delete-deck-button {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.45rem;
+    line-height: 26px;
+}
+
+.delete-deck-button:hover {
+    background-color: #f2b8b5;
+    color: var(--text-color);
+}
+
+.vocabulary-deck-id {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: var(--text-color);
+    font-size: .8rem;
+}
+
+.vocabulary-deck-name {
+    margin: 18px 0 8px;
+    text-align: left;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 800;
+}
+
+.vocabulary-deck-description {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.vocabulary-deck-word-count {
+    position: absolute;
+    right: 22px;
+    bottom: 14px;
+    color: var(--text-color);
+    font-size: .9rem;
 }
 
 /* =====================================================
