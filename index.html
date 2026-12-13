@@ -10,23 +10,23 @@
     
 </head>
 
-<body class="day_mode">
+<body class="day_mode" data-page-root="root">
     <header class="topbar">
         <nav class="container">
 
             <a class="brand" href="index.html"><span class="mark">W</span>Wordly</a>
 
             <div class="links">
-                <a href="index.html">首頁</a>
-                <a href="/html/vocabularyDeck.html">單字卡組</a>
-                <a href="#study">記憶卡學習</a>
-                <a href="#dashboard">遊戲區</a>
-                <a href="#leaderboard">個人儀表板</a>
+                <a href="index.html" class="active">首頁</a>
+                <a href="./html/vocabularyDeck.html">單字卡組</a>
+                <a href="./html/study.html">記憶卡學習</a>
+                <a href="./html/quiz.html">遊戲區</a>
+                <a href="./html/dashboard.html">個人儀表板</a>
             </div>
 
             <a class="profile" href="#settings">
                 
-                <span class="name">王小明</span><span class="avatar">王</span>
+                <span class="name" id="userName">王小明</span><span class="avatar" id="avatar">王</span>
                 
             </a>
         </nav>
@@ -54,20 +54,23 @@
         <div class="selectPage">
             <a href="/html/vocabularyDeck.html">我的單字卡組</a>
 
-            <a href="">記憶卡學習</a>
+            <a href="./html/study.html">記憶卡學習</a>
 
-            <a href="">單字小遊戲</a>
+            <a href="./html/quiz.html">單字小遊戲</a>
 
-            <a href="">學習分析</a>
+            <a href="./html/dashboard.html">學習分析</a>
         </div>
     </main>
 
     <footer>
-        <p><small>AI程式設計 期末專題 | 第-組 ‧ 共同打造而成</small></p>
+        <p><small>AI程式設計 期末專題 | 第2組 ‧ 共同打造而成</small></p>
+        <p><small>© 2026 英文單字記憶網</small></p>
+        <p><small>本網站使用依 CC BY-SA 4.0 授權之第三方英文單字資料集。資料來源、作者及修改說明請參閱「<a style="text-decoration: underline solid #202020 1px;" href="./html/license.html">資料來源與授權</a>」。</small></p>
     </footer>
 </body>
 
 <head>
-    <script type="module" src="/javascript/main.js"></script>
+    <script type="module" src="/javascript/header.js"></script>
+    <script type="module" src="/javascript/pageJs/main.js"></script>
 </head>
 </html>

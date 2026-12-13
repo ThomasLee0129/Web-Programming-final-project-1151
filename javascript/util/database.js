@@ -27,7 +27,7 @@ async function loadSqlJs() {
 }
 
 /** 初始化資料庫；預設 database/words.db。 */
-export async function initDatabase(url = '../database/words.db') {
+export async function initDatabase(url = '../../database/words.db') {
   if (!dbPromise) {
     dbPromise = (async () => {
       const [SQL, response] = await Promise.all([loadSqlJs(), fetch(url)]);
@@ -67,7 +67,9 @@ export async function getWords({ category, minRating, toeicRange, limit = 100, o
     conditions.push('star_rating >= ?'); params.push(minRating);
   }
   if (toeicRange != null && toeicRange !== '') { conditions.push('toeic_score_range = ?'); params.push(toeicRange); }
-  if (!Number.isInteger(limit) || limit < 1 || limit > 10000) throw new RangeError('limit 必須是 1 至 10000 的整數');
+
+
+  if (!Number.isInteger(limit) || limit < 1 || limit > 20000) throw new RangeError('limit 必須是 1 至 10000 的整數');
   if (!Number.isInteger(offset) || offset < 0) throw new RangeError('offset 必須是非負整數');
   const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
   return queryRows(db, `SELECT ${BASE_COLUMNS} FROM words${where} ORDER BY id LIMIT ? OFFSET ?`, [...params, limit, offset]);
@@ -148,4 +150,42 @@ export async function getExamTips(id) {
 export async function getWordForms(id) {
   const word = await getWordById(id);
   return word?.word_forms ?? [];
+}
+
+/** 取得單字詞性。 */
+export async function getWordPartsOfSpeech(id) {
+  const word = await getWordById(id);
+  return word?.parts_of_speech ?? [];
+}
+
+// 取得全部單字
+export async function getAllWords() {
+
+    const allWords = [];
+
+    const limit = 100;
+    let offset = 0;
+
+    while (true) {
+
+        // 每次取得 1000 筆單字
+        const words = await getWords({
+            limit: limit,
+            offset: offset
+        });
+
+        // 加入所有單字陣列
+        allWords.push(...words);
+
+        // 如果這次取得的資料不足 1000 筆
+        // 代表已經讀取完畢
+        if (words.length < limit) {
+            break;
+        }
+
+        // 更新 offset
+        offset += limit;
+    }
+
+    return allWords;
 }

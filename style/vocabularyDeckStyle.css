@@ -5,6 +5,7 @@ main {
     height: 100%;
 
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
 
 }
@@ -13,12 +14,17 @@ main {
 .vocabularyDeck_bar {
     display: flex;
     justify-content:flex-start;
+    align-items: center;
     gap: 8px;
 
     background-color: var(--background-color-moredark);
+    box-shadow: 0px 6px var(--background-color-morelight);
+    
     margin-top: 10px;
     width: 80%;
     height: 50px;
+
+    border-radius: 50px;
 }
 
 .vocabularyDeck_bar form{
@@ -28,13 +34,14 @@ main {
 
 
     background-color: var(--background-color);
-    margin: 8px;
+    margin: 6px;
     border-radius: 50px;
 
 }
 
+/* 自動填入會有其他顏色，可忽略 */
 .vocabularyDeck_bar input[type="search"] {
-    width: 120px;
+    width: 100px;
     padding: 8px 12px;
     outline: none;
 
@@ -45,11 +52,12 @@ main {
     border-radius: 12px;
 }
 
+
 .vocabularyDeck_bar button {
     padding: 6px 6px;
     border: none;
     width: 80px;
-    height: 34px;
+    height: 40px;
     border-radius: 50px;
 
     background: var(--background-color-morelight);
@@ -72,3 +80,109 @@ main {
 
 
 /* ===========牌組列表================== */
+#allVocabularyDeck{
+    margin-top: 15px;
+    width: 80%;
+    height: 100%;
+    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 10px;
+}
+
+@media (max-width:660px){
+    #allVocabularyDeck{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width:1080px){
+    #allVocabularyDeck{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width:1080px){
+    #allVocabularyDeck{
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+
+.vocabulary-deck{
+
+    min-height: 220px;
+    box-sizing: border-box;
+    padding: 28px 30px;
+
+    position: relative;
+    display: block;
+
+    box-shadow: 0px 6px var(--background-color-morelight);
+
+    border-radius: 26px;
+    background-color: var(--background-color-moredark);
+    cursor: pointer;
+
+    transition-duration: 0.2s;
+}
+
+.vocabulary-deck:hover{
+    transform: translateY(6px);
+    box-shadow: 0px 0px var(--background-color-morelight);
+    border: 1.5px var(--mark-color) solid;
+}
+
+.delete-deck-button {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.45rem;
+    line-height: 26px;
+}
+
+.delete-deck-button:hover {
+    background-color: #f2b8b5;
+    color: var(--text-color);
+}
+
+.vocabulary-deck-id {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: var(--text-color);
+    font-size: .8rem;
+}
+
+.vocabulary-deck-name {
+    margin: 18px 0 8px;
+    text-align: left;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 800;
+}
+
+.vocabulary-deck-description {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.vocabulary-deck-word-count {
+    position: absolute;
+    right: 22px;
+    bottom: 14px;
+    color: var(--text-color);
+    font-size: .9rem;
+}
+
+/* =====================================================

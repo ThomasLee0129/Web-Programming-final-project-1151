@@ -7,6 +7,7 @@
     <title>我的單字牌組 | 英文單字記憶網</title>
     <link rel="stylesheet" href="/style/style.css">
     <link rel="stylesheet" href="/style/vocabularyDeckStyle.css">
+    <link rel="stylesheet" href="/style/object/createDeckModal.css">
 </head>
 
 <body class="day_mode">
@@ -16,16 +17,16 @@
             <a class="brand" href="../../index.html"><span class="mark">W</span>Wordly</a>
 
             <div class="links">
-                <a href="index.html">首頁</a>
-                <a href="/html/vocabularyDeck.html">單字卡組</a>
-                <a href="#study">記憶卡學習</a>
-                <a href="#dashboard">遊戲區</a>
-                <a href="#leaderboard">個人儀表板</a>
+                <a href="../../index.html" class="active">首頁</a>
+                <a href="vocabularyDeck.html">單字卡組</a>
+                <a href="study.html">記憶卡學習</a>
+                <a href="quiz.html">遊戲區</a>
+                <a href="dashboard.html">個人儀表板</a>
             </div>
 
             <a class="profile" href="#settings">
 
-                <span>王小明</span><span class="avatar">王</span>
+                <span class="name" id="userName">王小明</span><span class="avatar" id="avatar">王</span>
 
             </a>
         </nav>
@@ -35,18 +36,138 @@
     <main>
         <div class="vocabularyDeck_bar">
             <form action="/search" method="get">
-                <input type="search" id="site-search" name="q" placeholder="搜尋牌組" required>
+                <input type="search" id="site-search" placeholder="搜尋牌組" required>
                 <button type="submit">搜尋</button>
             </form>
 
-            <a href="" class="addNewVocabularyDeck">新增卡組<img src="" alt="新增卡組"></a>
+            <button id="openModalBtn" class="primary-btn">
+            建立牌組
+            </button>
         </div>
 
-        <div class="vocabularyDeck">
+        <div id="allVocabularyDeck">
             
         </div>
     </main>
 
-</body>
+    <!-- 建立牌組彈出視窗 -->
+    <div id="createDeckOverlay" class="modal-overlay hidden">
 
+        <section class="modal-container"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="modalTitle">
+
+            <header class="modal-header">
+                <div>
+                    <h2 id="modalTitle">建立新牌組</h2>
+                    <p>設定資訊並挑選單字</p>
+                </div>
+
+                <button id="closeModalBtn" class="close-btn"
+                        aria-label="關閉視窗">✕</button>
+            </header>
+
+            <div class="deck-info">
+                <label for="deckName">牌組名稱 *</label>
+                <input
+                    type="text"
+                    id="deckName"
+                    maxlength="60"
+                    placeholder="例如：TOEIC 必背單字"
+                >
+
+                <label for="deckDescription">牌組解釋</label>
+                <textarea
+                    id="deckDescription"
+                    rows="2"
+                    maxlength="300"
+                    placeholder="描述這個牌組的學習目標..."
+                ></textarea>
+            </div>
+
+            <div class="word-toolbar">
+                <div class="toolbar-title">
+                    <strong>選擇單字</strong>
+                    <span id="selectedCount">已選擇 0 個單字</span>
+                </div>
+
+                <div class="search-row">
+                    <input
+                        type="search"
+                        id="wordSearch"
+                        placeholder="搜尋英文或中文..."
+                    >
+
+                    <button id="filterToggleBtn" class="secondary-btn"
+                            aria-expanded="false">
+                        ⚙ 篩選
+                    </button>
+                </div>
+
+                <div id="filterPanel" class="filter-panel hidden">
+
+                    <details open>
+                        <summary>星級 star_rating</summary>
+                        <div class="filter-options"
+                             data-filter="star_rating"></div>
+                    </details>
+
+                    <details>
+                        <summary>TOEIC 分數 toeic_score_range</summary>
+                        <div class="filter-options"
+                             data-filter="toeic_score_range"></div>
+                    </details>
+
+                    <details>
+                        <summary>分類 category</summary>
+                        <div class="filter-options"
+                             data-filter="category"></div>
+                    </details>
+
+                    <details>
+                        <summary>詞性 parts_of_speech</summary>
+                        <div class="filter-options"
+                             data-filter="parts_of_speech"></div>
+                    </details>
+
+                    <button id="clearFiltersBtn" class="secondary-btn">
+                        清除所有篩選
+                    </button>
+                </div>
+            </div>
+
+            <div class="list-toolbar">
+                <span id="visibleCount">顯示 0 個單字</span>
+
+                <label>
+                    <input type="checkbox" id="selectAllCheckbox">
+                    全選目前結果
+                </label>
+            </div>
+
+            <!-- 可獨立捲動的單字清單 -->
+            <div id="wordList" class="word-list"></div>
+
+            <footer class="modal-footer">
+                <span id="formMessage" role="status"></span>
+
+                <button id="cancelModalBtn" class="secondary-btn">
+                    取消
+                </button>
+
+                <button id="createDeckBtn" class="primary-btn">
+                    建立新牌組
+                </button>
+            </footer>
+
+        </section>
+    </div>
+
+</body>
+<head>
+    <script type="module" src="../javascript/header.js"></script>
+    <script type="module" src="/javascript/pageJs/vocabularyDeck.js"></script>
+    <script type="module" src="/javascript/util/createDeckModal.js"></script>
+</head>
 </html>
