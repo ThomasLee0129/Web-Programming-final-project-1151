@@ -27,7 +27,7 @@ async function loadSqlJs() {
 }
 
 /** 初始化資料庫；預設 database/words.db。 */
-export async function initDatabase(url = '../../database/words.db') {
+export async function initDatabase(url = '../database/words.db') {
   if (!dbPromise) {
     dbPromise = (async () => {
       const [SQL, response] = await Promise.all([loadSqlJs(), fetch(url)]);
