@@ -26,7 +26,7 @@
 - gitCommand.md ： 有關Git與GitHub提交、推送等指令。
 - gitUploadRule.md ： 有關Git提交訊息的參考內容。
 - AIHelp.md ： 使用AI輔助生成網頁功能，內有生成目的與提示詞。
-- issus_1152007.md ： 製作網頁時，遇到的技術與問題，以及解決方法。
+- issus.md ： 製作網頁時，遇到的技術與問題，以及解決方法。
 - jsfunction.md ： 有關部分JS檔案內的功能介紹與範例。
 
 ## 組員開發指南
@@ -56,5 +56,5 @@
 - toeic-cards ： [https://github.com/kevin930326/toeic-cards](https://github.com/kevin930326/toeic-cards)
 - quizlet ： [https://quizlet.com/latest](https://quizlet.com/latest)
 
-## 手動合併紀錄：
+## 手動合併程式內容紀錄：
 - feature/ThomasLee0129 與 feature/1152033 手動合併(部分合併內容) - 26/12/13

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiLocal — 本地 AI 單字例句與結構化輸出示範</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-800">
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm">
+          <!-- Book / Sparkles Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
+            LexiLocal
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">本地 AI (Ollama) 結構化輸出單字學習</p>
+        </div>
+      </div>
+
+      <!-- 模式指示與設定按鈕 -->
+      <div class="flex items-center gap-2">
+        <span
+          id="modeBadge"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          演示模式 (Mock)
+        </span>
+        <button
+          id="toggleSettingsBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/80 active:scale-[0.98] transition"
+        >
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          設定 / 連線模式
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- 設定 / 連線模式面板（可展開） -->
+    <section
+      id="settingsPanel"
+      class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 transition-all"
+    >
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">連線模式與本地模型設定</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            切換「演示模式」或直連本機啟動的 Ollama 推論服務。
+          </p>
+        </div>
+        <button
+          id="closeSettingsBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+          aria-label="關閉設定面板"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 模式切換單選卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <label class="cursor-pointer">
+          <input type="radio" name="connectionMode" value="mock" class="sr-only peer" checked />
+          <div class="h-full p-4 rounded-xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/40 transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-semibold text-sm text-slate-900">演示模式 (Demo)</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">預設</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              免啟動本地 AI 也能立即體驗完整的結構化輸出、朗讀與 JSON 檢視流程。
+            </p>
+          </div>
+        </label>
+
+        <label class="cursor-pointer">
+          <input type="radio" name="connectionMode" value="ollama" class="sr-only peer" />
+          <div class="h-full p-4 rounded-xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/40 transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-semibold text-sm text-slate-900">Ollama 模式</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">/api/chat</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              使用 <code class="font-mono text-indigo-600">format: schema</code> 約束輸出並解析 <code class="font-mono">message.content</code>。
+            </p>
+          </div>
+        </label>
+
+        <label class="cursor-pointer">
+          <input type="radio" name="connectionMode" value="lmstudio" class="sr-only peer" />
+          <div class="h-full p-4 rounded-xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/40 transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-semibold text-sm text-slate-900">LM Studio 模式</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-violet-100 text-violet-700">OpenAI 相容</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              使用 <code class="font-mono text-violet-600">response_format</code> 結構化輸出並解析 <code class="font-mono">choices[0]</code>。
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <!-- 本地伺服器連線參數（Ollama / LM Studio 共用） -->
+      <div id="apiConfigFields" class="hidden space-y-4 pt-4 border-t border-slate-100">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="apiUrlInput" id="apiUrlLabel" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              API 端點位址
+            </label>
+            <input
+              id="apiUrlInput"
+              type="url"
+              value="http://localhost:11434/api/chat"
+              placeholder="http://localhost:11434/api/chat"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+            />
+          </div>
+          <div>
+            <label for="apiModelInput" id="apiModelLabel" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              模型名稱
+            </label>
+            <input
+              id="apiModelInput"
+              type="text"
+              value="qwen2.5:7b"
+              placeholder="例如：qwen2.5:7b, local-model"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+            />
+          </div>
+        </div>
+
+        <div id="corsHintBox" class="rounded-xl bg-amber-50 border border-amber-200/80 p-3.5 text-xs text-amber-900 space-y-1.5">
+          <!-- 內容由 JS 依據 Ollama / LM Studio 動態切換 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 搜尋輸入區塊 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+      <div class="text-center max-w-xl mx-auto mb-5">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          輸入英文單字，生成結構化例句與翻譯
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          透過 JSON Schema 約束輸出詞性、音標、繁體中文釋義與多情境例句
+        </p>
+      </div>
+
+      <form id="searchForm" class="flex flex-col sm:flex-row gap-2.5 max-w-2xl mx-auto">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input
+            id="wordInput"
+            type="text"
+            autocomplete="off"
+            placeholder="輸入英文單字，例如 resilient..."
+            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+            required
+          />
+        </div>
+        <button
+          id="submitBtn"
+          type="submit"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold text-sm sm:text-base shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
+        >
+          <span>查詢並生成</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- 內建常用單字快速點擊標籤 -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <span class="text-xs text-slate-400 mr-1">試試看：</span>
+        <div id="quickChips" class="flex flex-wrap items-center justify-center gap-1.5">
+          <!-- 由 JS 動態產生 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 錯誤 / 提示訊息區 -->
+    <div id="errorAlert" class="hidden rounded-2xl border border-rose-200 bg-rose-50 p-4 sm:p-5 text-rose-900">
+      <div class="flex items-start gap-3">
+        <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div class="flex-1 min-w-0">
+          <h3 id="errorTitle" class="font-bold text-sm text-rose-900">發生錯誤</h3>
+          <p id="errorMessage" class="text-xs sm:text-sm text-rose-800 mt-1 leading-relaxed break-words"></p>
+          <div id="errorHint" class="hidden mt-3 p-3 rounded-xl bg-white/80 border border-rose-200 text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-slate-900">快速排錯建議：</p>
+            <ul id="errorHintList" class="list-disc list-inside space-y-1">
+              <!-- 由 JS 依據模式動態填入 -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 載入中狀態 -->
+    <div id="loadingState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 mb-3">
+        <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+      <p id="loadingText" class="text-sm font-semibold text-slate-800">正在生成結構化例句...</p>
+      <p id="loadingSubText" class="text-xs text-slate-500 mt-1">正在驗證回傳的 JSON Schema 欄位</p>
+    </div>
+
+    <!-- 結果呈現卡片 -->
+    <section id="resultSection" class="hidden space-y-4">
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- 單字標頭區 -->
+        <div class="p-5 sm:p-7 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 id="resWord" class="text-3xl sm:text-4xl font-extrabold tracking-tight"></h3>
+                <span
+                  id="resPos"
+                  class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30"
+                ></span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-300 text-sm sm:text-base">
+                <span id="resPhonetic" class="font-mono"></span>
+                <button
+                  id="speakWordBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition"
+                  title="朗讀單字"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                  朗讀
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span
+                id="resSourceTag"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 text-slate-200 border border-white/15"
+              ></span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Schema 驗證通過
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <p class="text-[11px] uppercase tracking-wider text-indigo-200/80 font-semibold mb-1">繁體中文釋義</p>
+            <p id="resMeaning" class="text-base sm:text-lg font-medium text-white leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- 例句列表區 -->
+        <div class="p-5 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span>情境例句與翻譯</span>
+              <span id="examplesCountBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600"></span>
+            </h4>
+          </div>
+          <div id="examplesList" class="space-y-3">
+            <!-- 由 JS 動態產生 -->
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 進階：開發者檢視（可收合） -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <button
+        id="toggleDevPanelBtn"
+        type="button"
+        class="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition"
+      >
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">開發者檢視：結構化輸出 JSON 與 Schema</h3>
+            <p class="text-xs text-slate-500">檢視實際回傳的 JSON 與送給 Ollama 的 JSON Schema 請求 Payload</p>
+          </div>
+        </div>
+        <svg id="devChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="devPanelContent" class="hidden border-t border-slate-200 bg-slate-900 text-slate-100">
+        <!-- 分頁按鈕 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-slate-800/80 border-b border-slate-700/80">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              id="tabResponseBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition"
+            >
+              1. 原始回傳 JSON
+            </button>
+            <button
+              id="tabPayloadBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 transition"
+            >
+              2. Request Payload
+            </button>
+            <button
+              id="tabSchemaBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 transition"
+            >
+              3. JSON Schema 定義
+            </button>
+          </div>
+          <button
+            id="copyDevJsonBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-700 transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            複製內容
+          </button>
+        </div>
+
+        <pre class="p-4 sm:p-6 text-xs font-mono leading-relaxed overflow-x-auto max-h-96"><code id="devCodeViewer"></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast 輕量提示（取代 alert） -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">已複製</span>
+  </div>
+
+
+</body>
+
+<head>
+  <script src="./javascript/ai_page.js"></script>
+</head>
+</html>
